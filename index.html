@@ -320,5 +320,32 @@ a:focus-visible,button:focus-visible{outline:3px solid #22d3ee;outline-offset:3p
 </main>
 
 <footer><div class="container">© 2026 Abdul Rasheeth Jagafar Ali · Career Portfolio</div></footer>
+<script>
+(function () {
+  const button = document.querySelector('.mobile-menu');
+  const menu = document.getElementById('primary-navigation');
+  if (!button || !menu) return;
+  function closeMenu() {
+    menu.classList.remove('is-open');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Open navigation menu');
+  }
+  button.addEventListener('click', function () {
+    const opening = !menu.classList.contains('is-open');
+    menu.classList.toggle('is-open', opening);
+    button.setAttribute('aria-expanded', String(opening));
+    button.setAttribute('aria-label', opening ? 'Close navigation menu' : 'Open navigation menu');
+  });
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeMenu();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 900) closeMenu();
+  });
+})();
+</script>
 </body>
 </html>

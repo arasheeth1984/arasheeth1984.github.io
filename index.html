@@ -73,6 +73,35 @@ a:focus-visible,button:focus-visible{outline:3px solid #22d3ee;outline-offset:3p
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* 2026 visual refinement layer */
+:root{--max:1220px;--radius:24px;--shadow:0 22px 60px rgba(7,20,38,.12)}
+body{letter-spacing:-.008em;background:linear-gradient(180deg,#f8fafc 0%,#f2f6fb 100%)}
+.container{width:min(var(--max),92%)}
+nav{background:rgba(5,17,33,.94);backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.navin{height:76px}
+.logo{font-size:15px;letter-spacing:.08em}
+.navlinks{gap:clamp(10px,1.5vw,22px);font-weight:650}
+.navlinks a{transition:color .18s ease}
+.hero{position:relative;padding:156px 0 112px;background-image:radial-gradient(ellipse at 12% 5%,rgba(34,211,238,.13),transparent 36%),radial-gradient(ellipse at 88% 22%,rgba(59,130,246,.28),transparent 40%),linear-gradient(130deg,#061326 0%,#102c50 58%,#071426 100%)}
+.hero h1{letter-spacing:-.045em;font-weight:850}
+.hero p{line-height:1.75;max-width:720px}
+.eyebrow{letter-spacing:.16em}
+.btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.profile-card,.card,.stat,.project,.video-card,.arch-card,.case-visual{border-radius:var(--radius);box-shadow:0 14px 38px rgba(7,20,38,.065);transition:transform .22s ease,box-shadow .22s ease}
+.card:hover,.stat:hover,.project:hover,.video-card:hover,.arch-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(7,20,38,.12)}
+.section-head h2{letter-spacing:-.035em;font-weight:850}
+.section-head p{font-size:16px;line-height:1.75}
+.stat strong{letter-spacing:-.04em}
+.pill,.step,.video-tag{letter-spacing:.025em}
+.contact{background-image:radial-gradient(ellipse at 90% 0%,rgba(34,211,238,.12),transparent 38%),linear-gradient(130deg,#061326,#102c50)}
+footer{border-top:1px solid rgba(255,255,255,.08)}
+img{max-width:100%}
+@media(max-width:900px){.hero{padding:128px 0 78px}.navin{height:68px}.navlinks.is-open{top:68px}}
+@media(max-width:600px){.hero{padding:112px 0 68px}.hero h1{font-size:clamp(38px,11vw,48px)}.profile-card{padding:20px}.card{padding:24px}}
+@media(prefers-reduced-motion:reduce){.card:hover,.stat:hover,.project:hover,.video-card:hover,.arch-card:hover,.btn:hover{transform:none}}
+
 </style>
 </head>
 <body>
